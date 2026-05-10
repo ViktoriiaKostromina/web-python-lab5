@@ -1,0 +1,54 @@
+{% extends "courses/base.html" %}
+
+{% block title %}{% if is_search %}Пошук{% else %}Курси{% endif %} · Лабораторна робота 5{% endblock %}
+
+{% block content %}
+<div class="page-title">
+    {% if is_search %}
+        <h2>Пошук: {{ search_query }}</h2>
+    {% else %}
+        <h2>Курси</h2>
+    {% endif %}
+    {% if role == "admin" %}
+        <a class="button" href="{% url 'courses:course_create' %}{{ role_query }}">Додати курс</a>
+    {% endif %}
+</div>
+
+{% if courses %}
+    <div class="course-list">
+        {% for course in courses %}
+            <article class="course-card">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description }}</p>
+                <dl>
+                    <dt>Викладач</dt>
+                    <dd>{{ course.teacher }}</dd>
+                    <dt>Години</dt>
+                    <dd>{{ course.hours }}</dd>
+                    <dt>Рівень</dt>
+                    <dd>{{ course.level }}</dd>
+                </dl>
+                <div class="tags">
+                    {% for tag in course.tag_list %}
+                        <span>{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                <div class="actions">
+                    <a class="button secondary" href="{% url 'courses:course_detail' course.id %}{{ role_query }}">Детальніше</a>
+                    {% if role == "admin" %}
+                        <a class="button secondary" href="{% url 'courses:course_update' course.id %}{{ role_query }}">Змінити</a>
+                        <form method="post" action="{% url 'courses:course_delete' course.id %}{{ role_query }}">
+                            {% csrf_token %}
+                            <button class="button danger" type="submit">Видалити</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="panel">
+        <p>{% if is_search %}За цим запитом курсів не знайдено.{% else %}Курси не знайдено.{% endif %}</p>
+    </section>
+{% endif %}
+{% endblock %}

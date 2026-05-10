@@ -1,0 +1,18 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Про роботу · Лабораторна робота 5{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Про лабораторну роботу</h2>
+    <p>
+        Лабораторна робота №5 продовжує Django-проєкт з попередньої роботи.
+        У цій версії використовуються моделі Django ORM, SQLite, ModelForms,
+        серверна валідація та CRUD-операції для всіх сутностей.
+    </p>
+    <p>
+        Роль користувача вибирається через параметр <strong>?role=admin</strong>
+        або <strong>?role=user</strong>. Реальна авторизація не реалізується.
+    </p>
+</section>
+{% endblock %}

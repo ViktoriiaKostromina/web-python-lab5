@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Лабораторна робота 5{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'courses/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <h1>Лабораторна робота 5</h1>
+            <p>Вікторія Костроміна · Django ORM + Forms</p>
+        </div>
+        <div class="header-actions">
+            <form class="search-form" action="{% url 'courses:search' %}" method="get">
+                <input name="q" type="search" placeholder="Пошук курсу" value="{{ search_query|default:'' }}">
+                <input name="role" type="hidden" value="{{ role }}">
+                <button type="submit">Знайти</button>
+            </form>
+            <div class="role-box">
+                <span>Роль: <strong>{% if role == "admin" %}адміністратор{% else %}користувач{% endif %}</strong></span>
+                <a href="{{ request.path }}?role=user">Користувач</a>
+                <a href="{{ request.path }}?role=admin">Адмін</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <a href="{% url 'courses:index' %}{{ role_query }}">Головна</a>
+        <a href="{% url 'courses:course_list' %}{{ role_query }}">Курси</a>
+        <a href="{% url 'courses:user_list' %}{{ role_query }}">Користувачі</a>
+        <a href="{% url 'courses:enrollment_list' %}{{ role_query }}">Записи</a>
+        <a href="{% url 'courses:about' %}{{ role_query }}">Про роботу</a>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

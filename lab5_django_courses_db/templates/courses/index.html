@@ -1,0 +1,43 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Головна · Лабораторна робота 5{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Головна</h2>
+    <p>
+        Це п'ята лабораторна робота. Дані зберігаються в SQLite через Django ORM,
+        а створення та редагування виконуються через Django ModelForms.
+    </p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat">
+        <span class="stat-number">{{ courses_count }}</span>
+        <span class="stat-label">Курси</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ users_count }}</span>
+        <span class="stat-label">Користувачі</span>
+    </div>
+    <div class="stat">
+        <span class="stat-number">{{ enrollments_count }}</span>
+        <span class="stat-label">Записи</span>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Дії</h2>
+    {% if role == "admin" %}
+        <p>Адміністратор може виконувати CRUD-операції для курсів, користувачів та записів.</p>
+        <div class="actions">
+            <a class="button" href="{% url 'courses:course_create' %}{{ role_query }}">Додати курс</a>
+            <a class="button secondary" href="{% url 'courses:user_create' %}{{ role_query }}">Додати користувача</a>
+            <a class="button secondary" href="{% url 'courses:enrollment_create' %}{{ role_query }}">Додати запис</a>
+        </div>
+    {% else %}
+        <p>Користувач може переглядати курси та записуватися на них.</p>
+        <a class="button" href="{% url 'courses:course_list' %}{{ role_query }}">Переглянути курси</a>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Об'єкт не знайдено · Лабораторна робота 5{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Об'єкт не знайдено</h2>
+    <p>{{ object_name|capfirst }} з ID {{ object_id }} не знайдено.</p>
+    <a class="button" href="{% url 'courses:index' %}{{ role_query }}">На головну</a>
+</section>
+{% endblock %}
